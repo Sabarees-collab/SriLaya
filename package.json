@@ -1,0 +1,13 @@
+{
+  "name": "srilaya",
+  "version": "1.0.0",
+  "description": "Srilaya Social Media App with Divine Kitchen and Mantra Chanter",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
