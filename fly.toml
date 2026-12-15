@@ -1,19 +1,28 @@
-app = "srilaya-app"
-primary_region = "bom"
+# fly.toml app configuration file generated for srilaya on 2026-12-15T13:09:41Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'srilaya'
+primary_region = 'iad'
 
 [build]
-
 [env]
-  PORT = "3000"
-  DATA_DIR = "/data"
+  DATA_DIR = '/data'
+  PORT = '3000'
+
+[[mounts]]
+  source = 'srilaya_data'
+  destination = '/data'
 
 [http_service]
-  internal_port = 3000
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
-[[mounts]]
-  source = "srilaya_data"
-  destination = "/data"
+[[vm]]
+  memory = '256mb'
+  cpu_kind = 'shared'
+  cpus = 1
